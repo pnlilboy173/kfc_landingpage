@@ -1,0 +1,18 @@
+id,name,category,icon,price,unit,description,available
+1,Gà rán,Gà rán,🍗,40000,,"Gà rán giòn rụm, tẩm ướp đậm đà.",TRUE
+2,Gà rán cay,Gà rán,🍗,42000,/miếng,"Gà rán tẩm gia vị cay nồng, lớp vỏ giòn tan.",TRUE
+3,Gà quay tiêu,Gà rán,🍗,45000,/miếng,Đùi gà góc tư quay thơm lừng vị tiêu đen.,TRUE
+4,Cánh gà giòn cay (3 miếng),Gà rán,🍗,55000,/phần,Ba miếng cánh gà chiên giòn cay hấp dẫn.,TRUE
+5,Gà không xương (5 miếng),Gà rán,🍗,48000,/phần,Thịt ức gà phi lê chiên giòn tiện lợi.,TRUE
+6,Burger Zinger,Burger & Cơm,🍔,55000,/cái,Burger phi lê gà cay giòn cùng xà lách và sốt mayo.,TRUE
+7,Burger Tôm,Burger & Cơm,🍔,49000,/cái,Nhân tôm chiên giòn kết hợp sốt chua ngọt.,TRUE
+8,Cơm gà rán,Burger & Cơm,🍚,49000,/phần,Cơm nóng ăn kèm miếng gà rán giòn và xà lách.,TRUE
+9,Cơm gà quay tiêu,Burger & Cơm,🍚,52000,/phần,Cơm dẻo thơm cùng đùi gà quay sốt tiêu đậm vị.,TRUE
+10,Khoai tây chiên,Món ăn kèm,🍟,20000,,"Khoai tây chiên vàng giòn, nóng hổi.",TRUE
+11,Phô mai viên (4 viên),Món ăn kèm,🧀,34000,/phần,Phô mai kéo sợi béo ngậy bọc vỏ chiên xù.,TRUE
+12,Xà lách trộn bắp cải,Món ăn kèm,🥗,18000,/hộp,Rau bắp cải và cà rốt trộn sốt kem tươi mát.,TRUE
+13,Combo Gà Rán 1 Người,Combo,🍱,89000,/combo,"2 miếng gà rán, 1 khoai tây chiên vừa và 1 Pepsi.",TRUE
+14,Pepsi,Đồ uống & Tráng miệng,🥤,10000,/ly,"Nước ngọt Pepsi mát lạnh, sảng khoái.",TRUE
+15,Bánh trứng nướng (2 cái),Đồ uống & Tráng miệng,🥧,32000,/hộp,Vỏ bánh ngàn lớp giòn rụm cùng nhân kem trứng béo mịn.,TRUE
+16,Cocacola,Đồ uống & Tráng miệng,🥤,10000,/ly,"Nước ngọt Coca mát lạnh, sảng khoái.",TRUE
+17,Sting,Đồ uống & Tráng miệng,🥤,10000,/ly,nước uống có ga chua ngọt ,TRUE

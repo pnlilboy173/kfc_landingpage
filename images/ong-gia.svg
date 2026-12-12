@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" role="img" aria-label="Minh họa ông già KFC">
+  <!-- nền tròn -->
+  <circle cx="200" cy="210" r="190" fill="#f40022"/>
+  <circle cx="200" cy="210" r="170" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="14 10"/>
+  <!-- áo vest trắng -->
+  <path d="M70 440 C80 340 130 310 200 305 C270 310 320 340 330 440 Z" fill="#ffffff"/>
+  <!-- áo sơ mi -->
+  <path d="M170 308 L200 380 L230 308 Z" fill="#f2f2f2"/>
+  <!-- nơ đen -->
+  <path d="M200 330 L160 312 L160 350 Z M200 330 L240 312 L240 350 Z" fill="#1a1a1a"/>
+  <circle cx="200" cy="331" r="9" fill="#1a1a1a"/>
+  <!-- cổ -->
+  <rect x="178" y="270" width="44" height="42" rx="10" fill="#f6c9a4"/>
+  <!-- tai -->
+  <ellipse cx="118" cy="188" rx="16" ry="24" fill="#f6c9a4"/>
+  <ellipse cx="282" cy="188" rx="16" ry="24" fill="#f6c9a4"/>
+  <!-- mặt -->
+  <ellipse cx="200" cy="180" rx="82" ry="98" fill="#f9d6b8"/>
+  <!-- tóc trắng -->
+  <path d="M118 150 C110 80 160 62 200 64 C245 62 292 82 282 150 C270 115 240 100 200 100 C160 100 130 115 118 150 Z" fill="#ffffff" stroke="#e1e1e1" stroke-width="2"/>
+  <!-- lông mày -->
+  <path d="M148 140 Q168 128 188 140" stroke="#ffffff" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M212 140 Q232 128 252 140" stroke="#ffffff" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <!-- kính -->
+  <rect x="140" y="150" width="54" height="40" rx="12" fill="rgba(255,255,255,.35)" stroke="#1a1a1a" stroke-width="6"/>
+  <rect x="206" y="150" width="54" height="40" rx="12" fill="rgba(255,255,255,.35)" stroke="#1a1a1a" stroke-width="6"/>
+  <path d="M194 166 L206 166" stroke="#1a1a1a" stroke-width="6"/>
+  <!-- mắt -->
+  <circle cx="167" cy="171" r="6" fill="#1a1a1a"/>
+  <circle cx="233" cy="171" r="6" fill="#1a1a1a"/>
+  <!-- mũi -->
+  <path d="M200 182 Q190 210 200 214 Q210 214 210 208" stroke="#d9a07a" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- ria + râu dê trắng -->
+  <path d="M158 228 Q180 214 200 226 Q220 214 242 228 Q222 240 200 234 Q178 240 158 228 Z" fill="#ffffff" stroke="#e1e1e1" stroke-width="2"/>
+  <path d="M176 238 Q200 300 224 238 Q200 250 176 238 Z" fill="#ffffff" stroke="#e1e1e1" stroke-width="2"/>
+  <!-- miệng cười -->
+  <path d="M186 240 Q200 250 214 240" stroke="#b5523b" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>

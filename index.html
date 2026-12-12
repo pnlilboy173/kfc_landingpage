@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KFC - Gà Rán Giòn Ngon</title>
+  <meta name="description" content="KFC - gà rán, khoai tây chiên, nước ngọt. Đặt món ngay hôm nay!">
+  <link rel="icon" href="images/KFC_logo-image.png">
+  <!-- Bootstrap 5 qua CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --kfc-red: #f40022;
+      --kfc-red-dark: #c4001b;
+      --kfc-white: #f2f2f2;
+      --kfc-dark: #1a1a1a;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--kfc-white);
+      color: var(--kfc-dark);
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    section { scroll-margin-top: 80px; }
+
+    /* Navbar */
+    .navbar { background: #fff; border-bottom: 4px solid var(--kfc-red); }
+    .navbar-brand img { height: 48px; width: auto; }
+    .navbar .nav-link { font-weight: 600; color: var(--kfc-dark); }
+    .navbar .nav-link:hover, .navbar .nav-link.active { color: var(--kfc-red); }
+
+    /* Nút đỏ */
+    .btn-kfc {
+      background: var(--kfc-red); color: #fff; border: none;
+      font-weight: 700; padding: .8rem 2rem; border-radius: 50px;
+      transition: transform .2s, background .2s;
+    }
+    .btn-kfc:hover { background: var(--kfc-red-dark); color: #fff; transform: translateY(-2px); }
+
+    /* Hero */
+    .hero { padding: 4rem 0; }
+    .hero h1 { font-weight: 800; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.15; }
+    .hero h1 span { color: var(--kfc-red); }
+    .hero p.lead { color: #555; }
+    .hero img { max-width: 420px; width: 100%; filter: drop-shadow(0 12px 24px rgba(0,0,0,.15)); }
+    .stripes {
+      height: 14px;
+      background: repeating-linear-gradient(90deg, var(--kfc-red) 0 30px, #fff 30px 60px);
+    }
+
+    /* Menu */
+    .section-title { font-weight: 800; }
+    .section-title::after {
+      content: ""; display: block; width: 70px; height: 4px;
+      background: var(--kfc-red); margin: .6rem auto 0; border-radius: 2px;
+    }
+    .menu-card {
+      border: none; border-radius: 18px; overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .menu-card:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(244,0,34,.18); }
+    .menu-card .icon {
+      background: var(--kfc-red); font-size: 4.5rem; padding: 1.5rem 0; line-height: 1;
+    }
+    .menu-card .price { color: var(--kfc-red); font-size: 1.5rem; font-weight: 800; }
+    .category-btn {
+      border: 1.5px solid var(--kfc-red); color: var(--kfc-red); background: #fff;
+      font-weight: 600; border-radius: 50px; padding: .45rem 1.15rem;
+      transition: background .2s, color .2s;
+    }
+    .category-btn:hover, .category-btn.active {
+      background: var(--kfc-red); color: #fff;
+    }
+
+    /* Footer */
+    footer { background: var(--kfc-red); color: #fff; }
+    footer a { color: #fff; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* Toast giỏ hàng */
+    .cart-badge { background: var(--kfc-red); }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="#home">
+        <img src="images/KFC_logo-image.png" alt="Logo KFC">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Mở menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link active" href="#home">Trang chủ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#menu">Thực đơn</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Liên hệ</a></li>
+          <li class="nav-item ms-lg-2">
+            <span class="btn btn-outline-danger rounded-pill fw-semibold">
+              🛒 Giỏ hàng <span class="badge rounded-pill cart-badge" id="cartCount">0</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 text-center text-lg-start">
+          <h1>Gà rán giòn rụm<br><span>Ngon khó cưỡng!</span></h1>
+          <p class="lead my-4">
+            Công thức tẩm ướp đặc biệt, chiên vàng giòn tan bên ngoài, mềm ngọt bên trong.
+            Thưởng thức cùng khoai tây chiên nóng hổi và ly Pepsi mát lạnh.
+          </p>
+          <a href="#menu" class="btn btn-kfc btn-lg">Đặt món ngay</a>
+        </div>
+        <div class="col-lg-6 text-center">
+          <img src="images/ong-gia.svg" alt="Hình minh họa ông già KFC" width="420" height="462">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stripes"></div>
+
+  <!-- Features Section: Menu -->
+  <section class="py-5" id="menu">
+    <div class="container">
+      <h2 class="section-title text-center mb-2">Thực đơn hôm nay</h2>
+      <p class="text-center text-muted mb-4">Chọn món yêu thích và thêm vào giỏ hàng</p>
+      <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" id="menuFilters" role="group" aria-label="Lọc theo danh mục"></div>
+      <div class="row g-4 justify-content-center" id="menuList"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="pt-5 pb-3" id="contact">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <h5 class="fw-bold">KFC Việt Nam</h5>
+          <p class="mb-0">Gà rán giòn ngon – phục vụ nhanh chóng, giao hàng tận nơi.</p>
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31357.90823430446!2d106.6798583312438!3d10.75462353258077!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752fb9cb39fbe5%3A0x792afd5dac004956!2zS0ZDIE5ndXnhu4VuIFbEg24gQ-G7qyBUUCBI4buTIENow60gTWluaA!5e0!3m2!1sen!2s!4v1796458767568!5m2!1sen!2s" width="400" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <div class="col-md-4">
+          <h5 class="fw-bold">Liên hệ</h5>
+          <ul class="list-unstyled mb-0">
+            <li>📍 123 Nguyễn Huệ, Quận 1, TP.HCM</li>
+            <li>📞 Hotline: <a href="tel:19006886">1900 6886</a></li>
+            <li>✉️ <a href="mailto:lienhe@kfc.example">lienhe@kfc.example</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h5 class="fw-bold">Giờ mở cửa</h5>
+          <p class="mb-0">08:00 – 22:00<br>Tất cả các ngày trong tuần</p>
+        </div>
+      </div>
+      <hr class="border-light opacity-50 my-4">
+      <p class="text-center small mb-0">&copy; <span id="year"></span> KFC. Bản quyền thuộc về KFC Việt Nam.</p>
+    </div>
+  </footer>
+
+  <!-- Toast thông báo -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="cartToast" class="toast align-items-center text-bg-dark border-0" role="status" aria-live="polite">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMsg">Đã thêm vào giỏ hàng!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Đóng"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Dữ liệu CSV dự phòng khi mở trực tiếp qua file:// (trình duyệt chặn fetch cục bộ)
+    const FALLBACK_MENU_CSV = `id,name,category,icon,price,unit,description,available
+1,Gà rán,Gà rán,🍗,40000,,"Gà rán giòn rụm, tẩm ướp đậm đà.",true
+2,Gà rán cay,Gà rán,🍗,42000,/miếng,"Gà rán tẩm gia vị cay nồng, lớp vỏ giòn tan.",true
+3,Gà quay tiêu,Gà rán,🍗,45000,/miếng,"Đùi gà góc tư quay thơm lừng vị tiêu đen.",true
+4,Cánh gà giòn cay (3 miếng),Gà rán,🍗,55000,/phần,"Ba miếng cánh gà chiên giòn cay hấp dẫn.",true
+5,Gà không xương (5 miếng),Gà rán,🍗,48000,/phần,"Thịt ức gà phi lê chiên giòn tiện lợi.",true
+6,Burger Zinger,Burger & Cơm,🍔,55000,/cái,"Burger phi lê gà cay giòn cùng xà lách và sốt mayo.",true
+7,Burger Tôm,Burger & Cơm,🍔,49000,/cái,"Nhân tôm chiên giòn kết hợp sốt chua ngọt.",true
+8,Cơm gà rán,Burger & Cơm,🍚,49000,/phần,"Cơm nóng ăn kèm miếng gà rán giòn và xà lách.",true
+9,Cơm gà quay tiêu,Burger & Cơm,🍚,52000,/phần,"Cơm dẻo thơm cùng đùi gà quay sốt tiêu đậm vị.",true
+10,Khoai tây chiên,Món ăn kèm,🍟,20000,,"Khoai tây chiên vàng giòn, nóng hổi.",true
+11,Phô mai viên (4 viên),Món ăn kèm,🧀,34000,/phần,"Phô mai kéo sợi béo ngậy bọc vỏ chiên xù.",true
+12,Xà lách trộn bắp cải,Món ăn kèm,🥗,18000,/hộp,"Rau bắp cải và cà rốt trộn sốt kem tươi mát.",true
+13,Combo Gà Rán 1 Người,Combo,🍱,89000,/combo,"2 miếng gà rán, 1 khoai tây chiên vừa và 1 Pepsi.",true
+14,Pepsi,Đồ uống & Tráng miệng,🥤,10000,/ly,"Nước ngọt Pepsi mát lạnh, sảng khoái.",true
+15,Bánh trứng nướng (2 cái),Đồ uống & Tráng miệng,🥧,32000,/hộp,"Vỏ bánh ngàn lớp giòn rụm cùng nhân kem trứng béo mịn.",true`;
+
+    const formatVND = n => n.toLocaleString("vi-VN") + " VND";
+    const escapeHtml = str => String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+
+    // Parse dữ liệu CSV (hỗ trợ trường có dấu phẩy nằm trong dấu ngoặc kép)
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+      const clean = text.replace(/^\uFEFF/, "").trim();
+
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i];
+        const next = clean[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            field += ch;
+          }
+        } else if (ch === '"') {
+          inQuotes = true;
+        } else if (ch === ",") {
+          row.push(field.trim());
+          field = "";
+        } else if (ch === "\r" && next === "\n") {
+          row.push(field.trim());
+          rows.push(row);
+          row = [];
+          field = "";
+          i++;
+        } else if (ch === "\n" || ch === "\r") {
+          row.push(field.trim());
+          rows.push(row);
+          row = [];
+          field = "";
+        } else {
+          field += ch;
+        }
+      }
+      if (field.length > 0 || row.length > 0) {
+        row.push(field.trim());
+        rows.push(row);
+      }
+
+      if (rows.length < 2) return [];
+      const headers = rows[0];
+      return rows.slice(1)
+        .filter(r => r.some(cell => cell !== ""))
+        .map(r => {
+          const item = {};
+          headers.forEach((h, idx) => { item[h] = r[idx] ?? ""; });
+          return {
+            id: item.id,
+            name: item.name,
+            category: item.category,
+            icon: item.icon || "🍗",
+            price: Number(item.price) || 0,
+            unit: item.unit || "",
+            desc: item.description || "",
+            available: (item.available || "true").toLowerCase() !== "false"
+          };
+        })
+        .filter(p => p.available);
+    }
+
+    let products = [];
+    let activeCategory = "Tất cả";
+
+    function renderFilters() {
+      const categories = ["Tất cả", ...new Set(products.map(p => p.category).filter(Boolean))];
+      document.getElementById("menuFilters").innerHTML = categories.map(cat => `
+        <button type="button" class="btn category-btn ${cat === activeCategory ? "active" : ""}"
+                data-category="${escapeHtml(cat)}">${escapeHtml(cat)}</button>
+      `).join("");
+    }
+
+    function renderMenu() {
+      const items = activeCategory === "Tất cả"
+        ? products
+        : products.filter(p => p.category === activeCategory);
+
+      document.getElementById("menuList").innerHTML = items.map(p => `
+        <div class="col-sm-6 col-lg-4">
+          <div class="card menu-card h-100 text-center shadow-sm">
+            <div class="icon" aria-hidden="true">${escapeHtml(p.icon)}</div>
+            <div class="card-body d-flex flex-column">
+              <span class="badge bg-light text-danger border align-self-center mb-2">${escapeHtml(p.category)}</span>
+              <h3 class="h4 fw-bold">${escapeHtml(p.name)}</h3>
+              <p class="text-muted">${escapeHtml(p.desc)}</p>
+              <p class="price mt-auto">${formatVND(p.price)}${escapeHtml(p.unit)}</p>
+              <button class="btn btn-kfc add-btn" data-id="${escapeHtml(p.id)}">Thêm vào giỏ</button>
+            </div>
+          </div>
+        </div>`).join("");
+    }
+
+    async function initMenu() {
+      let csvText = "";
+      try {
+        const res = await fetch("data/menu.csv", { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        csvText = await res.text();
+      } catch {
+        csvText = FALLBACK_MENU_CSV;
+      }
+      products = parseCSV(csvText);
+      renderFilters();
+      renderMenu();
+    }
+
+    // Lọc theo danh mục
+    document.getElementById("menuFilters").addEventListener("click", e => {
+      const btn = e.target.closest(".category-btn");
+      if (!btn) return;
+      activeCategory = btn.dataset.category;
+      renderFilters();
+      renderMenu();
+    });
+
+    // Giỏ hàng đơn giản
+    let cartCount = 0;
+    const toast = new bootstrap.Toast(document.getElementById("cartToast"), { delay: 2000 });
+    document.getElementById("menuList").addEventListener("click", e => {
+      const btn = e.target.closest(".add-btn");
+      if (!btn) return;
+      const p = products.find(item => item.id === btn.dataset.id);
+      if (!p) return;
+      cartCount++;
+      document.getElementById("cartCount").textContent = cartCount;
+      document.getElementById("toastMsg").textContent = `Đã thêm ${p.name} vào giỏ hàng!`;
+      toast.show();
+    });
+
+    initMenu();
+
+    // Đánh dấu menu đang xem khi cuộn
+    const links = document.querySelectorAll(".navbar .nav-link");
+    const sections = [...links].map(l => document.querySelector(l.getAttribute("href")));
+    window.addEventListener("scroll", () => {
+      let current = sections[0];
+      sections.forEach(s => { if (window.scrollY + 120 >= s.offsetTop) current = s; });
+      links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "#" + current.id));
+    });
+
+    // Đóng menu mobile khi bấm link
+    links.forEach(l => l.addEventListener("click", () => {
+      const nav = document.getElementById("mainNav");
+      if (nav.classList.contains("show")) bootstrap.Collapse.getOrCreateInstance(nav).hide();
+    }));
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
